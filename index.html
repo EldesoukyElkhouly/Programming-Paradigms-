@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقارنة أنماط البرمجة الرئيسية</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .poster-container {
+            width: 720px;
+            min-height: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+            position: relative;
+            overflow: hidden;
+            padding: 40px 20px;
+        }
+        
+        .background-circuit {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://sfile.chatglm.cn/images-ppt/501061558906.jpg');
+            background-size: cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .title {
+            font-size: 42px;
+            font-weight: 900;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 24px;
+            color: #475569;
+            font-weight: 600;
+        }
+        
+        .paradigms-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .paradigm-column {
+            flex: 1;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .paradigm-column:hover {
+            transform: translateY(-5px);
+        }
+        
+        .structured {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border: 2px solid #3b82f6;
+        }
+        
+        .object-oriented {
+            background: linear-gradient(135deg, #fed7aa, #fdba74);
+            border: 2px solid #fb923c;
+        }
+        
+        .functional {
+            background: linear-gradient(135deg, #bbf7d0, #86efac);
+            border: 2px solid #22c55e;
+        }
+        
+        .paradigm-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .paradigm-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .structured .paradigm-title {
+            color: #1e40af;
+        }
+        
+        .object-oriented .paradigm-title {
+            color: #c2410c;
+        }
+        
+        .functional .paradigm-title {
+            color: #166534;
+        }
+        
+        .icon-container {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .structured .icon-container {
+            background-color: rgba(59, 130, 246, 0.2);
+        }
+        
+        .object-oriented .icon-container {
+            background-color: rgba(251, 146, 60, 0.2);
+        }
+        
+        .functional .icon-container {
+            background-color: rgba(34, 197, 94, 0.2);
+        }
+        
+        .paradigm-icon {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+        
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title .material-icons {
+            margin-left: 8px;
+            font-size: 24px;
+        }
+        
+        .structured .section-title {
+            color: #1e40af;
+        }
+        
+        .object-oriented .section-title {
+            color: #c2410c;
+        }
+        
+        .functional .section-title {
+            color: #166534;
+        }
+        
+        .section-content {
+            font-size: 16px;
+        }
+        
+        .visual-metaphor {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .metaphor-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .metaphor-caption {
+            font-style: italic;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .building-blocks, .data-handling, .focus-pros {
+            list-style-type: none;
+        }
+        
+        .building-blocks li, .data-handling li, .focus-pros li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .building-blocks li::before, .data-handling li::before, .focus-pros li::before {
+            content: "•";
+            margin-left: 8px;
+            font-weight: bold;
+        }
+        
+        .structured .building-blocks li::before, .structured .data-handling li::before, .structured .focus-pros li::before {
+            color: #1e40af;
+        }
+        
+        .object-oriented .building-blocks li::before, .object-oriented .data-handling li::before, .object-oriented .focus-pros li::before {
+            color: #c2410c;
+        }
+        
+        .functional .building-blocks li::before, .functional .data-handling li::before, .functional .focus-pros li::before {
+            color: #166534;
+        }
+        
+        .conclusion {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            border-radius: 16px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .conclusion-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #374151;
+            margin-bottom: 15px;
+        }
+        
+        .conclusion-content {
+            font-size: 18px;
+            color: #4b5563;
+            line-height: 1.7;
+        }
+        
+        .highlight {
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .structured .highlight {
+            color: #1e40af;
+        }
+        
+        .object-oriented .highlight {
+            color: #c2410c;
+        }
+        
+        .functional .highlight {
+            color: #166534;
+        }
+        
+        .highlight::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 8px;
+            z-index: -1;
+            border-radius: 4px;
+            opacity: 0.3;
+        }
+        
+        .structured .highlight::after {
+            background-color: #3b82f6;
+        }
+        
+        .object-oriented .highlight::after {
+            background-color: #fb923c;
+        }
+        
+        .functional .highlight::after {
+            background-color: #22c55e;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster-container">
+        <div class="background-circuit"></div>
+        <div class="content">
+            <div class="header">
+                <h1 class="title">مقارنة أنماط البرمجة الرئيسية</h1>
+                <h2 class="subtitle">Programming Paradigms</h2>
+            </div>
+            
+            <div class="paradigms-container">
+                <!-- البرمجة الهيكلية -->
+                <div class="paradigm-column structured">
+                    <div class="paradigm-header">
+                        <div class="icon-container">
+                            <img src="https://sfile.chatglm.cn/images-ppt/2a64fb68ee6c.jpg" alt="مخطط انسيابي" class="paradigm-icon">
+                        </div>
+                        <h3 class="paradigm-title">البرمجة الهيكلية</h3>
+                        <p class="paradigm-subtitle">Structured Programming</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h4 class="section-title">
+                            <i class="material-icons">lightbulb</i>
+                            المفهوم الأساسي
+                        </h4>
+                        <p class="section-content">
+                            "<span class="highlight">التسلسل والمنطق من الأعلى للأسفل</span>"
+                            <br>تقسيم البرنامج إلى إجراءات وكتل منطقية صغيرة متسلسلة لتجنب الفوضى.
+                        </p>
+                    </div>
+                    
+                    <div class="section visual-metaphor">
+                        <h4 class="section-title">
+                            <i class="material-icons">visibility</i>
+                            الاستعارة البصرية
+                        </h4>
+                        <img src="https://sfile.chatglm.cn/images-ppt/045bbbfc9499.jpg" alt="بناء منزل من طوب ليغو" class="metaphor-image">
+                        <p class="metaphor-caption">مثل اتباع وصفة طبخ خطوة بخطوة</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h4 class="section-title">
+                            <i class="material-icons">build</i>
+                            وحدات البناء
+                        </h4>
+                        <ul class="building-blocks">
+                            <li>الدوال / الإجراءات (Functions/Procedures)</li>
+                            <li>حلقات التكرار (Loops)</li>
+                            <li>الجمل الشرطية (If/Else)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h4 class="section-title">
+                            <i class="material-icons">storage</i>
+                            التعامل مع البيانات
+                        </h4>
+                        <p class="section-content">
+                            البيانات منفصلة غالباً عن العمليات (الدوال). تتحرك البيانات بين الدوال.
+                        </p>
+                    </div>
+                    
+                    <div class="section">
+                        <h4 class="section-title">
+                            <i class="material-icons">star</i>
+                            التركيز والمميزات
+                        </h4>
+                        <ul class="focus-pros">
+                            <li>الوضوح وسهولة تتبع مسار البرنامج</li>
+                            <li>ممتازة للمهام الخوارزمية المباشرة</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- البرمجة الشيئية -->
+                <div class="paradigm-column object-oriented">
+                    <div class="paradigm-header">
+                        <div class="icon-container">
+                            <img src="https://sfile.chatglm.cn/images-ppt/37326485dda1.jpg" alt="أشكال هندسية" class="paradigm-icon">
+                        </div>
+                        <h3 class="paradigm-title">البرمجة الشيئية</h3>
+                        <p class="paradigm-subtitle">Object-Oriented Programming</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h4 class="section-title">
+                            <i class="material-icons">lightbulb</i>
+                            المفهوم الأساسي
+                        </h4>
+                        <p class="section-content">
+                            "<span class="highlight">نمذجة العالم الواقعي</span>"
+                            <br>البرنامج عبارة عن مجموعة من "الكائنات" التي تتفاعل مع بعضها البعض. كل كائن يحتوي على بياناته وسلوكه الخاص.
+                        </p>
+                    </div>
+                    
+                    <div class="section visual-metaphor">
+                        <h4 class="section-title">
+                            <i class="material-icons">visibility</i>
+                            الاستعارة البصرية
+                        </h4>
+                        <img src="https://sfile.chatglm.cn/images-ppt/0fe0ddbc61df.jpg" alt="مخطط أزرق لمنزل" class="metaphor-image">
+                        <p class="metaphor-caption">"الصنف" هو المخطط، و "الكائن" هو النسخة الحقيقية منه</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h4 class="section-title">
+                            <i class="material-icons">build</i>
+                            وحدات البناء
+                        </h4>
+                        <ul class="building-blocks">
+                            <li>الأصناف (Classes)</li>
+                            <li>الكائنات (Objects)</li>
+                            <li>الوراثة (Inheritance)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h4 class="section-title">
+                            <i class="material-icons">storage</i>
+                            التعامل مع البيانات
+                        </h4>
+                        <p class="section-content">
+                            <span class="highlight">التغليف (Encapsulation)</span>: البيانات "مخبأة" داخل الكائن ومحمية، ولا يتم الوصول إليها إلا عبر طرق محددة داخل نفس الكائن.
+                        </p>
+                    </div>
+                    
+                    <div class="section">
+                        <h4 class="section-title">
+                            <i class="material-icons">star</i>
+                            التركيز والمميزات
+                        </h4>
+                        <ul class="focus-pros">
+                            <li>إعادة استخدام الكود (Reusability)</li>
+                            <li>تنظيم المشاريع الضخمة والمعقدة</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- البرمجة الوظيفية -->
+                <div class="paradigm-column functional">
+                    <div class="paradigm-header">
+                        <div class="icon-container">
+                            <img src="https://sfile.chatglm.cn/images-ppt/4867f2a729fa.jpg" alt="معادلة رياضية" class="paradigm-icon">
+                        </div>
+                        <h3 class="paradigm-title">البرمجة الوظيفية</h3>
+                        <p class="paradigm-subtitle">Functional Programming</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h4 class="section-title">
+                            <i class="material-icons">lightbulb</i>
+                            المفهوم الأساسي
+                        </h4>
+                        <p class="section-content">
+                            "<span class="highlight">البرمجة كمعادلات رياضية</span>"
+                            <br>التركيز على "ماذا" نريد أن نحسب، وليس "كيف" نحسبه. الاعتماد على دوال نقية لا تغير حالة البرنامج.
+                        </p>
+                    </div>
+                    
+                    <div class="section visual-metaphor">
+                        <h4 class="section-title">
+                            <i class="material-icons">visibility</i>
+                            الاستعارة البصرية
+                        </h4>
+                        <img src="https://sfile.chatglm.cn/images-ppt/2ef1e442cea1.jpg" alt="خط إنتاج في مصنع" class="metaphor-image">
+                        <p class="metaphor-caption">مدخلات ثابتة تؤدي دائماً لنفس المخرجات، دون آثار جانبية</p>
+                    </div>
+                    
+                    <div class="section">
+                        <h4 class="section-title">
+                            <i class="material-icons">build</i>
+                            وحدات البناء
+                        </h4>
+                        <ul class="building-blocks">
+                            <li>الدوال النقية (Pure Functions)</li>
+                            <li>الدوال عالية المستوى (Higher-Order Functions)</li>
+                            <li>العودية (Recursion) بدلاً من الحلقات</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="section">
+                        <h4 class="section-title">
+                            <i class="material-icons">storage</i>
+                            التعامل مع البيانات
+                        </h4>
+                        <p class="section-content">
+                            <span class="highlight">غير قابلة للتغيير (Immutability)</span>: البيانات لا تتغير بعد إنشائها. بدلاً من تعديل البيانات، نقوم بإنشاء نسخ جديدة منها.
+                        </p>
+                    </div>
+                    
+                    <div class="section">
+                        <h4 class="section-title">
+                            <i class="material-icons">star</i>
+                            التركيز والمميزات
+                        </h4>
+                        <ul class="focus-pros">
+                            <li>تجنب الأخطاء الجانبية (Side Effects)</li>
+                            <li>سهولة الاختبار وتوقع النتائج (Predictability)</li>
+                            <li>ممتازة للمعالجة المتوازية (Parallel Processing)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="conclusion">
+                <h3 class="conclusion-title">خاتمة</h3>
+                <p class="conclusion-content">
+                    لا يوجد نمط أفضل من الآخر مطلقاً؛ اختيار النمط يعتمد على طبيعة المشكلة التي تحاول حلها وحجم المشروع. لغات البرمجة الحديثة غالباً ما تدمج بين هذه الأنماط (Multi-paradigm).
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
